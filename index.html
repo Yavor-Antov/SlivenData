@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="https://openlayers.org/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sliven GIS Portal</title>
+  </head>
+  <body>
+    <div class="grid-container">
+     
+
+    <div class="header">
+      <img src="./Updated_coat_of_arms_of_Sliven.png" alt="NoPicture" style="width: 60px; height: 60px; vertical-align: middle;">
+      <span style="vertical-align: middle;">Курсов проект на Явор Антов, област Сливен</span>
+    </div>
+
+    <!--Коментар-->
+
+    <div class="left">
+      <div class="basemap">
+       <h3 class="title">Базови карти</h3>
+       <input type="radio" id="OSM" name="basemap" value="OSM" checked>
+       <label for="OSM">Open Street Map</label>
+       <br>
+       <input type="radio" id="googleSAT" name="basemap" value="googleSAT">
+       <label for="googleSAT">Google Satellite</label>
+      </div>
+    
+      <div class="mymaps">
+        <h3 class="title">Потребителски слоеве</h3>
+
+        <div class="layer-item">
+
+          <div class="layer-header"> 
+            <input type="checkbox" id="districtborders" name="districtborders" value="districtborders" checked>
+            <button type="button" class="layer-toggle" aria-expanded="false">Областни граници</button>
+            <button type="button" class="downloadbtn" id="downdistrictborders">Download</button>
+          </div>
+
+          <div class="opacity-row" hidden>
+            <input type="range" class="opacity-slider" data-layer="districtborders" min="0" max="1" step="0.01" value="1">
+          </div>
+
+        </div>
+
+        <div class="layer-item">
+
+          <div class="layer-header"> 
+            <input type="checkbox" id="rivers" name="rivers" value="rivers" checked>
+            <button type="button" class="layer-toggle" aria-expanded="false">Реки</button>
+            <button type="button" class="downloadbtn" id="downrivers">Download</button>
+          </div>
+
+          <div class="opacity-row" hidden>
+            <input type="range" data-layer="rivers" min="0" max="1" step="0.01" value="1">
+          </div>
+
+        </div>
+
+        <div class="layer-item">
+
+          <div class="layer-header"> 
+            <input type="checkbox" id="cities" name="cities" value="cities" checked>
+            <button type="button" class="layer-toggle" aria-expanded="false">Общински центрове</button>
+            <button type="button" class="downloadbtn" id="downcities">Download</button>
+          </div>
+
+          <div class="opacity-row" hidden>
+            <input type="range" data-layer="cities" min="0" max="1" step="0.01" value="1">
+          </div>
+
+        </div>
+
+        <div class="layer-item">
+
+          <div class="layer-header"> 
+            <input type="checkbox" id="soils" name="soils" value="soils" checked>
+            <button type="button" class="layer-toggle" aria-expanded="false">Почви</button>
+            <button type="button" class="downloadbtn" id="downsoils">Download</button>
+          </div>
+
+          <div class="opacity-row" hidden>
+            <input type="range" data-layer="soils" min="0" max="1" step="0.01" value="1">
+          </div>
+
+        </div>
+
+        <div class="layer-item">
+
+          <div class="layer-header"> 
+            <input type="checkbox" id="municipalities" name="municipalities" value="municipalities" checked>
+            <button type="button" class="layer-toggle" aria-expanded="false">Общинска граница</button>
+            <button type="button" class="downloadbtn" id="downmunicipalities">Download</button>
+          </div>
+
+          <div class="opacity-row" hidden>
+            <input type="range" data-layer="municipalities" min="0" max="1" step="0.01" value="1">
+          </div>
+
+        </div>
+
+      </div>
+
+      <div id="layerChoice"></div>
+      <div id="info"></div>
+
+    </div>
+
+
+    <div class="right">
+      <div id="map"></div>
+      <from>
+        <select id="Myprojection">
+          <option value="EPSG:7801" selected>BGS2005 CCS</option>
+          <option value="EPSG:7800">BGS2005 UTM35</option>
+        </select>
+      </from>
+
+    </div>
+
+
+    </div>
+    
+
+
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
